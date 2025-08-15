@@ -1,0 +1,50 @@
+{
+  "name": "create-cognign-app",
+  "version": "0.1.0",
+  "description": "A CLI tool to create modern Next.js applications with TypeScript, Tailwind, Clerk, Drizzle ORM, and shadcn/ui",
+  "main": "index.js",
+  "bin": {
+    "create-cognign-app": "bin/cli.js"
+  },
+  "scripts": {
+    "dev": "node bin/cli.js",
+    "build": "echo 'No build step required'",
+    "test": "echo 'No tests specified'",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "nextjs",
+    "typescript",
+    "tailwind",
+    "clerk",
+    "scaffold",
+    "template",
+    "cli",
+    "react",
+    "drizzle",
+    "shadcn"
+  ],
+  "author": "Cognign Team",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "execa": "^5.1.1",
+    "fs-extra": "^11.1.1",
+    "handlebars": "^4.7.8",
+    "inquirer": "^8.2.6",
+    "ora": "^5.4.1",
+    "validate-npm-package-name": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cognign/create-cognign-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cognign/create-cognign-app/issues"
+  },
+  "homepage": "https://github.com/cognign/create-cognign-app#readme"
+}
