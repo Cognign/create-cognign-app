@@ -47,8 +47,12 @@ Options:
   -t, --template <template>        template to use (default: "default")
   --skip-install                  skip dependency installation
   --skip-git                      skip git initialization
-  --package-manager <pm>          package manager to use (npm, yarn, pnpm)
+  --package-manager <pm>          package manager to use (npm, yarn, pnpm, bun)
+  --include-auth                  include authentication with Clerk (use --no-include-auth to disable)
+  --include-database              include database setup with Drizzle ORM (use --no-include-database to disable)
+  --include-examples              include example components and pages (use --no-include-examples to disable)
   --no-interactive                disable interactive prompts
+  --overwrite                     overwrite target directory if it exists and is not empty
   -h, --help                      display help for command
 
 Commands:
@@ -104,7 +108,7 @@ Full-featured modern Next.js application with:
 - ✅ ESLint and TypeScript configuration
 - ✅ Example components and pages
 
-### Minimal Template
+### Minimal Template (Coming Soon)
 
 Basic Next.js setup with:
 

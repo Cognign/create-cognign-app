@@ -1,7 +1,9 @@
 'use client';
 
+{{#if includeAuth}}
 import { SignedIn, SignedOut, SignInButton, SignUpButton } from '@clerk/nextjs';
 import { UserButton } from '@/components/auth/user-button';
+{{/if}}
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 export function Header() {
@@ -11,6 +13,7 @@ export function Header() {
         <h1 className="text-xl font-semibold">App</h1>
         <div className="flex items-center gap-4">
           <ThemeToggle />
+          {{#if includeAuth}}
           <SignedOut>
             <SignInButton />
             <SignUpButton />
@@ -18,6 +21,7 @@ export function Header() {
           <SignedIn>
             <UserButton />
           </SignedIn>
+          {{/if}}
         </div>
       </div>
     </header>

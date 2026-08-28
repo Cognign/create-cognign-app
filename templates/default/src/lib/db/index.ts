@@ -1,16 +1,21 @@
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 import * as schema from './schema';
+import { env } from '@/lib/config/env';
 
-if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL environment variable is required');
-}
+/**
+ * Cache the database connection in development.
+ * This avoids creating a new connection on every HMR update.
+ */
+const globalForDb = globalThis as unknown as {
+  conn: postgres.Sql | undefined;
+};
 
-// Create the connection
-const client = postgres(process.env.DATABASE_URL);
+const conn = globalForDb.conn ?? postgres(env.DATABASE_URL);
 
-// Create the database instance with schema
-export const db = drizzle(client, { schema });
+if (env.NODE_ENV !== 'production') globalForDb.conn = conn;
+
+export const db = drizzle(conn, { schema });
 
 // Export types for convenience
 export type Database = typeof db;

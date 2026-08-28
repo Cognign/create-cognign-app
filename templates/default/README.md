@@ -33,7 +33,7 @@ A modern Next.js application built with TypeScript, Tailwind CSS{{#if includeAut
 ### Prerequisites
 
 - Node.js 16+ 
-- {{#if_eq packageManager "npm"}}npm{{/if_eq}}{{#if_eq packageManager "yarn"}}Yarn{{/if_eq}}{{#if_eq packageManager "pnpm"}}pnpm{{/if_eq}}{{#if includeDatabase}}
+- {{#if_eq packageManager "npm"}}npm{{/if_eq}}{{#if_eq packageManager "yarn"}}Yarn{{/if_eq}}{{#if_eq packageManager "pnpm"}}pnpm{{/if_eq}}{{#if_eq packageManager "bun"}}bun{{/if_eq}}{{#if includeDatabase}}
 - {{#if_eq database "postgresql"}}PostgreSQL{{/if_eq}}{{#if_eq database "mysql"}}MySQL{{/if_eq}}{{#unless_eq database "sqlite"}}Database server{{/unless_eq}}{{/if}}
 
 ### Installation

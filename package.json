@@ -1,6 +1,6 @@
 {
   "name": "create-cognign-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A CLI tool to create modern Next.js applications with TypeScript, Tailwind, Clerk, Drizzle ORM, and shadcn/ui",
   "main": "index.js",
   "bin": {
@@ -37,7 +37,7 @@
     "validate-npm-package-name": "^5.0.0"
   },
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">=18.17.0"
   },
   "repository": {
     "type": "git",

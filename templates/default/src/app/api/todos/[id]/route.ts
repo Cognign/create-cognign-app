@@ -7,10 +7,11 @@ import { eq, and } from 'drizzle-orm';
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { userId } = await auth();
+    const { id } = await params;
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -25,7 +26,7 @@ export async function PATCH(
         ...validatedData,
         updatedAt: new Date(),
       })
-      .where(and(eq(todos.id, params.id), eq(todos.userId, userId)))
+      .where(and(eq(todos.id, id), eq(todos.userId, userId)))
       .returning();
 
     if (!updatedTodo[0]) {
@@ -49,10 +50,11 @@ export async function PATCH(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { userId } = await auth();
+    const { id } = await params;
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -60,7 +62,7 @@ export async function DELETE(
 
     const deletedTodo = await db
       .delete(todos)
-      .where(and(eq(todos.id, params.id), eq(todos.userId, userId)))
+      .where(and(eq(todos.id, id), eq(todos.userId, userId)))
       .returning();
 
     if (!deletedTodo[0]) {
